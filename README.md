@@ -1,5 +1,7 @@
 # Suyori MyAnimeList Library Sync Plugin
 
+> **Status:** Pre-alpha plugin — paused pending Milestone 1. Verified against loopback mocks only; MAL v2 `list_status{...}` subfield selection and per-flow CSPRNG PKCE state are tracked for post-Milestone 1. See [issue #1](https://github.com/suyori-project/plugin-library-mal/issues/1) and the [Suyori Roadmap](https://github.com/orgs/suyori-project/projects/1).
+
 Official MyAnimeList (MAL) v2 library synchronization plugin for [Suyori](https://github.com/suyori-project), licensed under `AGPL-3.0-or-later`.
 
 `suyori-plugin-library-mal` bridges MyAnimeList's REST API v2 and OAuth 2.0 PKCE flow to Suyori's `LibraryPluginService` ConnectRPC contract for the `Anime` domain.
