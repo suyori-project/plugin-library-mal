@@ -103,8 +103,14 @@ impl MalConfig {
         self
     }
 
-    /// Load the MyAnimeList OAuth client secret from a `file://` URI or local path.
+    /// Load the MyAnimeList OAuth client secret from a `file://` URI.
     pub fn with_client_secret_file(mut self, uri_or_path: &str) -> Result<Self, MalConfigError> {
+        if !uri_or_path.starts_with("file:///") {
+            return Err(MalConfigError::InvalidUrl {
+                field: ENV_MAL_CLIENT_SECRET_FILE,
+                reason: "expected an absolute file URI".into(),
+            });
+        }
         let secret =
             read_secret_file(uri_or_path).map_err(|source| MalConfigError::SecretRead {
                 field: ENV_MAL_CLIENT_SECRET_FILE,
@@ -201,6 +207,16 @@ fn validate_http_url(field: &'static str, raw: &str) -> Result<Url, MalConfigErr
                 reason: format!("unsupported scheme `{other}`"),
             });
         }
+    }
+    if !parsed.username().is_empty()
+        || parsed.password().is_some()
+        || parsed.fragment().is_some()
+        || parsed.query().is_some()
+    {
+        return Err(MalConfigError::InvalidUrl {
+            field,
+            reason: "endpoint must not include user credentials, query or fragment".into(),
+        });
     }
     if parsed.host_str().is_none() {
         return Err(MalConfigError::InvalidUrl {

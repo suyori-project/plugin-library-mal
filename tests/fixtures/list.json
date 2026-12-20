@@ -1,0 +1,55 @@
+{
+  "data": [
+    {
+      "node": {
+        "id": 31646
+      },
+      "list_status": {
+        "status": "plan_to_watch",
+        "score": 0,
+        "num_watched_episodes": 0,
+        "is_rewatching": false,
+        "updated_at": "2017-11-11T19:52:16+00:00"
+      }
+    },
+    {
+      "node": {
+        "id": 35180
+      },
+      "list_status": {
+        "status": "plan_to_watch",
+        "score": 0,
+        "num_watched_episodes": 0,
+        "is_rewatching": false,
+        "updated_at": "2017-11-11T19:50:11+00:00"
+      }
+    },
+    {
+      "node": {
+        "id": 32998
+      },
+      "list_status": {
+        "status": "plan_to_watch",
+        "score": 0,
+        "num_episodes_watched": 0,
+        "is_rewatching": false,
+        "updated_at": "2017-11-11T20:02:15+00:00"
+      }
+    },
+    {
+      "node": {
+        "id": 9201
+      },
+      "list_status": {
+        "status": "plan_to_watch",
+        "score": 0,
+        "num_episodes_watched": 0,
+        "is_rewatching": false,
+        "updated_at": "2017-11-11T20:07:57+00:00"
+      }
+    }
+  ],
+  "paging": {
+    "next": "https://api.myanimelist.net/v2/users/@me/animelist?offset=4&fields=list_status&limit=4"
+  }
+}
