@@ -29,6 +29,12 @@ impl LibraryPluginService for MalLibraryPlugin {
             supports_oauth_linking: self.api().is_ok_and(|api| api.client_id().is_ok()),
             score_max: 10,
             score_step: 1.0,
+            native_id_provider: "mal".to_owned(),
+            supported_id_providers: vec![
+                "mal".to_owned(),
+                "mal_id".to_owned(),
+                "myanimelist".to_owned(),
+            ],
             ..Default::default()
         };
 

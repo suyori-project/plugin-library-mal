@@ -40,6 +40,11 @@ async fn capabilities_authentication_and_health_recover_from_failures() {
     );
     let caps = &w.rpc("GetLibraryCapabilities", json!({})).await["capabilities"];
     assert_eq!(caps["supportedDomains"], json!([ANIME]));
+    assert_eq!(caps["nativeIdProvider"], "mal");
+    assert_eq!(
+        caps["supportedIdProviders"],
+        json!(["mal", "mal_id", "myanimelist"])
+    );
     assert_eq!(
         caps["supportedStatuses"]
             .as_array()
